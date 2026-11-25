@@ -1,10 +1,12 @@
-// passage_v.html を PDF に変換する: node build/render.js
+// HTML を PDF に変換する: node build/render.js [passage_v | dialogue_iii]
 const path = require('path');
 const { chromium } = require('playwright');
 
 (async () => {
-  const src = path.join(__dirname, 'passage_v.html');
-  const out = path.join(__dirname, '..', 'english_passage_V_solution.pdf');
+  const name = process.argv[2] || 'passage_v';
+  const outName = { passage_v: 'english_passage_V_solution.pdf', dialogue_iii: 'english_dialogue_III_solution.pdf' }[name];
+  const src = path.join(__dirname, name + '.html');
+  const out = path.join(__dirname, '..', outName);
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.goto('file://' + src);

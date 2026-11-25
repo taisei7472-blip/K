@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>会話文 III 解答・解説</title>
+<style>@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+* { box-sizing: border-box; }
+:root { --ink:#1a1a1a; --main:#b3261e; --sub:#1d4ed8; --br:#15803d; --rule:#cfcfcf; --soft:#f4f4f0; }
+body { margin:0; color:var(--ink); background:#fff; font-family:"IPAPGothic","IPAGothic",sans-serif; font-size:10.5pt; line-height:1.75; }
+.en, .fulltext p, .qt, .answers td:last-child, .footnote { font-family:"Liberation Serif","DejaVu Serif",serif; }
+
+.cover { border-bottom:2px solid var(--ink); padding:6mm 0 5mm; margin-bottom:6mm; }
+.kicker { font-size:10pt; letter-spacing:.2em; color:#555; }
+h1 { font-size:22pt; margin:2mm 0 3mm; line-height:1.3; }
+h1 small { font-size:12pt; font-weight:normal; color:#444; }
+.toc { margin:0; padding-left:1.4em; font-size:10pt; color:#333; columns:2; }
+
+.page { break-before:page; }
+h2 { font-size:15pt; border-bottom:1.5px solid var(--ink); padding-bottom:1.5mm; margin:0 0 4mm; }
+h2 .num { display:inline-block; background:var(--ink); color:#fff; width:1.5em; text-align:center; margin-right:.5em; border-radius:2px; }
+h3 { font-size:11.5pt; margin:5mm 0 2.5mm; padding-left:2mm; border-left:4px solid var(--ink); break-after:avoid; }
+
+/* 1. 解答 */
+table.answers { width:100%; border-collapse:collapse; font-size:10pt; }
+.answers th, .answers td { border:1px solid #999; padding:1mm 2mm; vertical-align:top; }
+.answers th { background:var(--soft); }
+.answers td.qn, .answers td.an { text-align:center; white-space:nowrap; width:13mm; }
+.answers td.an { font-weight:bold; font-size:11pt; }
+.qa { margin:0 0 3mm; break-inside:avoid; }
+.qh { font-weight:bold; }
+.qa p { margin:.5mm 0 0 4mm; font-size:10pt; }
+.qt { font-weight:normal; }
+
+/* 完成本文・和訳：色や下線なし */
+.para { display:flex; gap:3mm; margin:0 0 3.2mm; }
+.plabel { flex:none; width:9mm; font-weight:bold; font-family:"Liberation Serif",serif; }
+.para p { margin:0; text-align:justify; }
+.fulltext p { font-size:11.5pt; line-height:1.85; }
+.translation p { line-height:1.95; }
+.footnote { font-size:9pt; color:#333; margin-top:4mm; border-top:1px solid var(--rule); padding-top:1.5mm; }
+
+/* 3. 文構造 */
+.legend { border:1px solid var(--rule); background:var(--soft); padding:3mm 4mm; font-size:9.5pt; line-height:2.9; margin-bottom:3mm; }
+.ph { margin-top:6mm; }
+.sent { position:relative; padding:1mm 0 3mm 9mm; border-bottom:1px dashed var(--rule); margin-bottom:2mm; break-inside:avoid; }
+.sn { position:absolute; left:0; top:4mm; width:6mm; height:6mm; border-radius:50%; border:1px solid var(--ink); font-size:8pt; text-align:center; line-height:5.6mm; }
+.en { font-size:12pt; line-height:3.25; padding-top:1mm; }
+.main { border-bottom:1.6px solid var(--main); -webkit-box-decoration-break:clone; box-decoration-break:clone; padding-bottom:1px; }
+.main.l-V { border-bottom:3px double var(--main); }
+.emph { border-bottom:1.6px dotted var(--main); }
+.tag { display:inline-block; width:0; position:relative; vertical-align:baseline; }
+.tag > span { position:absolute; left:0; white-space:nowrap; font-family:"IPAPGothic",sans-serif; font-weight:bold; line-height:1; }
+.main .tag > span, .emph .tag > span { top:.55em; font-size:8.5pt; color:var(--main); }
+.sub .tag > span { top:-2.7em; font-size:7.5pt; color:var(--sub); }
+.br { color:var(--br); font-weight:bold; }
+.legend .main, .legend .sub { margin-right:.3em; }
+.notes { margin:.5mm 0 1.5mm; padding-left:1.3em; font-size:9.5pt; line-height:1.65; }
+.notes li { margin:.3mm 0; }
+.ja { font-size:10pt; background:var(--soft); padding:1.5mm 2.5mm; border-radius:2px; }
+.jt { display:inline-block; font-size:8.5pt; border:1px solid var(--ink); padding:0 1.2mm; margin-right:2mm; line-height:1.4; }
+
+/* 4. 論理展開 */
+.lg { display:flex; border:1px solid #999; margin-bottom:2.5mm; break-inside:avoid; }
+.lg-h { flex:none; width:30mm; background:var(--soft); border-right:1px solid #999; padding:2mm; }
+.lg-h .plabel { display:block; width:auto; font-size:12pt; }
+.lg-h .role { font-size:9.5pt; font-weight:bold; }
+.lg-b { padding:2mm 3mm; font-size:9.8pt; }
+.lg-b p { margin:0; }
+.lg-b .func { margin-top:1mm; color:#333; }
+.overview .block { border:1.5px solid var(--ink); padding:2.5mm 4mm; break-inside:avoid; }
+.overview .conclusion { border-width:2.5px; }
+.overview .bh { font-weight:bold; margin-bottom:1mm; }
+.overview p { margin:0; font-size:10pt; line-height:1.9; }
+.arrow { text-align:center; font-size:12pt; line-height:1.6; }
+.summary { border:1px solid var(--rule); padding:3mm 4mm; margin:0; line-height:1.95; }
+.points { padding-left:1.3em; font-size:10pt; }
+.points li { margin-bottom:1.5mm; }
+
+/* 3. 文構造（登木式） */
+.pattern { display:inline-block; font-size:8.5pt; border:1px solid var(--ink); padding:0 1.5mm; margin:1mm 0 0; line-height:1.5; }
+.togi .main { border-bottom:none; background:#fff1a6; padding:.1em 0; }
+.togi .main.mm { background:#d3f1cc; }
+.togi .main > .tag > span { top:.75em; font-size:8pt; color:#111; border:1.1px solid #111; border-radius:999px; min-width:1.45em; padding:0 .25em; text-align:center; background:#fff; line-height:1.35; }
+.togi .tag small { font-size:.72em; }
+.togi .sub > .tag > span { color:var(--sub); top:-2.7em; }
+.en.togi { padding-bottom:2.5mm; }
+.togi .lv3 > .tag > span { position:absolute; top:-2.7em; font-size:7.3pt; color:#7c3aed; }
+.togi .gap { color:#b3261e; font-size:.8em; padding:0 .1em; margin-right:1.6em; }
+.togi .gap .tag > span { top:-2.9em; font-size:7.3pt; color:#b3261e; }
+.togi .emph { border-bottom:1.6px dotted #111; }
+.togi .emph > .tag > span { top:.75em; font-size:7.5pt; color:#111; }
+.legend.togi { line-height:3.1; }
+
+/* 会話文用 */
+.small { font-size:9pt; color:#444; margin:1.5mm 0; }
+.why { margin:.5mm 0 0 1mm; padding-left:1.3em; font-size:10pt; }
+.why li { margin:.4mm 0; }
+.dialogue .turn { display:flex; gap:2mm; margin:0 0 2.4mm; break-inside:avoid; }
+.dialogue .tn { flex:none; width:6mm; font-size:8pt; color:#666; text-align:right; padding-top:.6mm; }
+.dialogue .spk { flex:none; width:13mm; font-weight:bold; font-family:"Liberation Serif",serif; }
+.dialogue p { margin:0; text-align:justify; line-height:1.85; }
+.en-d p { font-family:"Liberation Serif","DejaVu Serif",serif; font-size:11.5pt; }
+.ins { text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:2px; font-weight:bold; }
+.ins .mk { font-family:"IPAPGothic",sans-serif; font-size:8pt; font-weight:bold; border:1px solid var(--ink); padding:0 1mm; margin-right:1mm; text-decoration:none; display:inline-block; line-height:1.3; }
+.ins-ja { text-decoration:underline; text-underline-offset:3px; }
+.sent.is-ins { border:2px solid var(--ink); border-radius:2px; padding:1mm 2mm 2mm 10mm; }
+.sent.is-ins .sn { left:1.5mm; }
+.insb { display:inline-block; margin-left:2mm; font-size:8.5pt; background:var(--ink); color:#fff; padding:0 1.5mm; line-height:1.5; }
+.lg-h .plabel { font-size:10pt; }
+.togi .tag.nudge > span { left:1.1em; }
+.togi .tag.nudge2 > span { left:1.7em; }
+</style></head>
+<body>
+<header class="cover">
+  <div class="kicker">英語 III　会話文・文挿入</div>
+  <h1>オンライン会議は好き？ 嫌い？<br><small>解答・全訳・文構造・会話の流れ</small></h1>
+  <ol class="toc">
+    <li>設問の解答と解説・完成した会話文</li><li>全和訳</li><li>文構造（S・V・O・C 書き込み）</li><li>会話の流れ（論理展開）</li>
+  </ol>
+</header>
+
+<section class="sec">
+  <h2><span class="num">1</span>設問の解答と解説</h2>
+  <h3>解答一覧</h3>
+  <table class="answers"><thead><tr><th>文</th><th>箇所</th><th>入る文</th></tr></thead><tbody><tr><td class='qn'>1</td><td class='an'>(E)</td><td>It was never like this when we met in the office.</td></tr><tr><td class='qn'>2</td><td class='an'>(H)</td><td>Some of them were off topic, so that caused some concern.</td></tr><tr><td class='qn'>3</td><td class='an'>(D)</td><td>Now I can see why it&#x27;s driving you crazy.</td></tr><tr><td class='qn'>4</td><td class='an'>(A)</td><td>In fact, in many ways I prefer them.</td></tr><tr><td class='qn'>5</td><td class='an'>(C)</td><td>When we are making important decisions, they all want to have their say.</td></tr></tbody></table>
+  <p class="small">まとめると (A)＝4　(B)＝なし　(C)＝5　(D)＝3　(E)＝1　(F)＝なし　(G)＝なし　(H)＝2</p>
+  <h3>設問解説</h3>
+  <div class='qa'><div class='qh'><span class='qn'>1</span> → 正解 <b>(E)</b>　<span class='qt'>It was never like this when we met in the office.</span></div><ul class='why'><li>直前：「この間の会議は長引きすぎて昼食休憩を取った」。直後：「よほど重要でない限り3時間以上の会議なんて考えられなかった（だろう）」。</li><li>this＝「昼休みをはさむほど会議が長引くこと」。1 を入れると「オンラインでは長引く ⇔ オフィスでは一度もなかった」となり、直後の It would have been unthinkable 〜（オフィスなら考えられなかった）がその言い換え・補足になる。</li><li>時制も過去（was / met）で、直前の stopped・直後の would have been とそろう。</li></ul></div><div class='qa'><div class='qh'><span class='qn'>2</span> → 正解 <b>(H)</b>　<span class='qt'>Some of them were off topic, so that caused some concern.</span></div><ul class='why'><li>直前：「何人かがうっかりグループ全体にメッセージを送った」。them＝その messages。</li><li>off topic（本題と関係ない）なメッセージが全員に届いた → 問題視された（caused some concern）。これがマネージャーがチャットを禁止した理由①。</li><li>直後の They also thought 〜 の also がポイント。「理由① 2 の concern ＋ 理由② 聞き逃す心配」と、also が2つ目の理由を追加している。</li></ul></div><div class='qa'><div class='qh'><span class='qn'>3</span> → 正解 <b>(D)</b>　<span class='qt'>Now I can see why it&#x27;s driving you crazy.</span></div><ul class='why'><li>直前：Chris が「年功序列で順番に話すが、若手が良いアイデアを出すと最初からやり直し」と説明している。</li><li>Now I can see why 〜「（説明を聞いて）今やっと〜の理由がわかった」。it＝その非効率な会議の状況、driving you crazy＝Chris が冒頭で言った I can&#x27;t stand them / getting sick of them の言い換え。</li><li>直後の That must be frustrating.（それはイライラするだろうね）とも、同じ「共感」の流れでつながる。</li></ul></div><div class='qa'><div class='qh'><span class='qn'>4</span> → 正解 <b>(A)</b>　<span class='qt'>In fact, in many ways I prefer them.</span></div><ul class='why'><li>直前：Alex「オンライン会議が実際の会議とそんなに違うとは思わない」。them＝online meetings。</li><li>In fact は「実際（は）それどころか」と前の発言を強める表現。「違わない」→「実際、むしろオンラインのほうが好き」と一歩踏み込む。</li><li>直後の Chris「本気？ どうしてそう思うの？」は、この意外な発言への反応。さらに Alex は「オフィスだと脱線する、オンラインはスムーズ」と“好きな理由”を述べるので、流れが完成する。</li></ul></div><div class='qa'><div class='qh'><span class='qn'>5</span> → 正解 <b>(C)</b>　<span class='qt'>When we are making important decisions, they all want to have their say.</span></div><ul class='why'><li>直前：「うちのチームは30人以上いる」。they＝その30人以上のメンバー。</li><li>直前に Chris が言った「全員が同時に話そうとする」とも対応する。have one&#x27;s say「自分の意見を言う」。</li><li>直後の Alex「それは大変そうだね。どうやって回しているの？」→ Chris「年功序列の順で話す」。manage（なんとかやっていく）＝「全員が発言したがる状況をどうさばくか」なので、5 が入らないと話がつながらない。</li></ul></div>
+  <h3>何も入らない箇所</h3>
+  <ul class="why"><li><b>(B)</b>　Alex がオフィス会議の脱線を説明している途中。Then 〜 → Before you know it 〜 と時間の流れでつながっているので、何も入らない。1 を入れると「オフィスではこんなことはなかった」となり、Alex の主張（オフィスこそ脱線する）と正反対になる。</li><li><b>(F)</b>　直後に Alex が「身ぶりをするとか？」と聞き返している。直前の「目の前にいれば、大事な話があるのがわかる」に直接反応しているので、間に文は不要。</li><li><b>(G)</b>　「チームリーダーと目を合わせようとする」→ Once I can catch his attention（彼の注意を引ければ）と、his が team leader を受けて直結している。間に文を入れると his の指す相手が切れてしまう。</li></ul>
+</section>
+<section class="sec page">
+  <h3>完成した会話文（挿入した文は下線）</h3>
+  <div class="dialogue en-d"><div class="turn"><span class="tn">1</span><span class="spk">Chris:</span><p>Do you have many online meetings? I&#x27;m really getting sick of them.</p></div><div class="turn"><span class="tn">2</span><span class="spk">Alex:</span><p>Well as you know, I work from home three days a week, so I have them pretty regularly. Most of the time they are not too bad, but occasionally I have a really long one. It doesn&#x27;t bother me much though.</p></div><div class="turn"><span class="tn">3</span><span class="spk">Chris:</span><p>Oh, I can&#x27;t stand them. I find it hard to concentrate. I&#x27;m always thinking about what I need to do when I get back to the real world.</p></div><div class="turn"><span class="tn">4</span><span class="spk">Alex:</span><p>What do you mean by the real world? I don&#x27;t think online meetings are that much different to actual meetings. <span class="ins"><span class="mk">(A)=4</span>In fact, in many ways I prefer them.</span></p></div><div class="turn"><span class="tn">5</span><span class="spk">Chris:</span><p>Are you serious? Why do you think that?</p></div><div class="turn"><span class="tn">6</span><span class="spk">Alex:</span><p>In my office, they go much more smoothly. When we meet in the office, there is a lot of chatting and things go off topic. People bring in some cookies from a place they went in the weekend. Then people start asking about their trip. Before you know it, 30 minutes has gone by. That doesn&#x27;t happen when we meet online.</p></div><div class="turn"><span class="tn">7</span><span class="spk">Chris:</span><p>But don&#x27;t you think that it&#x27;s difficult to communicate smoothly online? Everyone tries to talk at the same time in our online meetings.</p></div><div class="turn"><span class="tn">8</span><span class="spk">Alex:</span><p>Actually, my boss is pretty good about that. She keeps most meetings very small, so only the people who definitely need to be there are present. Usually there are only four or five of us.</p></div><div class="turn"><span class="tn">9</span><span class="spk">Chris:</span><p>Oh, you are lucky! My team has over 30 members. <span class="ins"><span class="mk">(C)=5</span>When we are making important decisions, they all want to have their say.</span></p></div><div class="turn"><span class="tn">10</span><span class="spk">Alex:</span><p>That sounds rough. How do you manage?</p></div><div class="turn"><span class="tn">11</span><span class="spk">Chris:</span><p>It usually goes in order of seniority. So, my boss will speak first, and then the group managers, and so on. But quite often one of the less experienced members will have a good idea, so we have to start at the top all over again.</p></div><div class="turn"><span class="tn">12</span><span class="spk">Alex:</span><p><span class="ins"><span class="mk">(D)=3</span>Now I can see why it&#x27;s driving you crazy.</span> That must be frustrating.</p></div><div class="turn"><span class="tn">13</span><span class="spk">Chris:</span><p>During one we had the other day, we stopped for lunch because it was taking so long. <span class="ins"><span class="mk">(E)=1</span>It was never like this when we met in the office.</span> It would have been unthinkable to have a meeting for over three hours unless it was something very important.</p></div><div class="turn"><span class="tn">14</span><span class="spk">Alex:</span><p>Why do you think it&#x27;s so different? Wouldn&#x27;t the same thing happen in your face-to-face meetings?</p></div><div class="turn"><span class="tn">15</span><span class="spk">Chris:</span><p>Not really. I think it&#x27;s because it&#x27;s easier to tell when someone has something important to share when they are sitting right in front of you.</p></div><div class="turn"><span class="tn">16</span><span class="spk">Alex:</span><p>Do you mean like making a gesture?</p></div><div class="turn"><span class="tn">17</span><span class="spk">Chris:</span><p>Yes, but I think it&#x27;s also much more than that. For example, when I want to say something, I try to make eye contact with my team leader. Once I can catch his attention, he knows that I have something to contribute, and he&#x27;ll give me the floor. But it doesn&#x27;t work that way online.</p></div><div class="turn"><span class="tn">18</span><span class="spk">Alex:</span><p>Couldn&#x27;t you just send a private text message to him using the chat function? That should have a similar effect.</p></div><div class="turn"><span class="tn">19</span><span class="spk">Chris:</span><p>We used to do that, but the managers asked us not to. Some people accidentally sent messages to the entire group. <span class="ins"><span class="mk">(H)=2</span>Some of them were off topic, so that caused some concern.</span> They also thought we might miss something important if we were typing or reading messages at the same time.</p></div><div class="turn"><span class="tn">20</span><span class="spk">Alex:</span><p>Wow, your workplace seems pretty strict. You have my sympathy!</p></div><div class="turn"><span class="tn">21</span><span class="spk">Chris:</span><p>Yeah, it really is. I do love my job though, so I wouldn&#x27;t think about changing companies just yet.</p></div></div>
+</section>
+<section class="sec page">
+  <h2><span class="num">2</span>全和訳</h2>
+  <p class="small">左の数字は発言の番号です（文構造・会話の流れで使います）。挿入した文の訳は下線。</p>
+  <div class="dialogue"><div class="turn"><span class="tn">1</span><span class="spk">Chris:</span><p>オンライン会議って多い？ 本当にうんざりしてきてるんだ。</p></div><div class="turn"><span class="tn">2</span><span class="spk">Alex:</span><p>そうだね、知ってのとおり僕は週3日在宅勤務だから、わりと定期的にあるよ。たいていはそんなに悪くないけど、たまにすごく長いのがある。でも、あまり気にならないかな。</p></div><div class="turn"><span class="tn">3</span><span class="spk">Chris:</span><p>ああ、僕は耐えられないよ。集中するのが難しくてさ。現実の世界に戻ったら何をしなきゃいけないか、いつもそればかり考えてしまうんだ。</p></div><div class="turn"><span class="tn">4</span><span class="spk">Alex:</span><p>「現実の世界」ってどういう意味？ オンライン会議が実際の会議とそんなに違うとは思わないけどな。<span class="ins-ja">実際、いろいろな点で僕はオンライン会議のほうが好きなんだ。</span></p></div><div class="turn"><span class="tn">5</span><span class="spk">Chris:</span><p>本気で言ってるの？ どうしてそう思うの？</p></div><div class="turn"><span class="tn">6</span><span class="spk">Alex:</span><p>僕の職場では、オンラインのほうがずっとスムーズに進むんだ。オフィスで集まると、おしゃべりが多くて話が脱線する。誰かが週末に行った場所のクッキーを持ってくる。すると皆がその旅行について質問し始める。気づいたら30分たっているんだ。オンラインで集まるときはそんなことは起きないよ。</p></div><div class="turn"><span class="tn">7</span><span class="spk">Chris:</span><p>でも、オンラインだと円滑にコミュニケーションをとるのは難しいと思わない？ うちのオンライン会議では、全員が同時に話そうとするんだよ。</p></div><div class="turn"><span class="tn">8</span><span class="spk">Alex:</span><p>実は、僕の上司はその点がかなりうまいんだ。ほとんどの会議をごく少人数にしているから、どうしても必要な人だけが出席する。たいてい4、5人しかいないよ。</p></div><div class="turn"><span class="tn">9</span><span class="spk">Chris:</span><p>ああ、うらやましい！ うちのチームは30人以上いるんだ。<span class="ins-ja">重要な決定をするときには、全員が自分の意見を言いたがるんだ。</span></p></div><div class="turn"><span class="tn">10</span><span class="spk">Alex:</span><p>それは大変そうだね。どうやって回しているの？</p></div><div class="turn"><span class="tn">11</span><span class="spk">Chris:</span><p>たいていは年功序列の順だよ。だから、上司が最初に話して、次にグループマネージャーたち、という具合。でも、経験の浅いメンバーの誰かがいいアイデアを出すことがよくあって、そうするとまた最初からやり直さなきゃいけないんだ。</p></div><div class="turn"><span class="tn">12</span><span class="spk">Alex:</span><p><span class="ins-ja">これで君が頭にきている理由がわかったよ。</span>それはイライラするだろうね。</p></div><div class="turn"><span class="tn">13</span><span class="spk">Chris:</span><p>この間あった会議では、あまりに長引いたので昼食休憩を取ったんだ。<span class="ins-ja">オフィスで集まっていた頃は、こんなことは一度もなかった。</span>よほど重要なことでない限り、3時間以上も会議をするなんて考えられなかっただろうね。</p></div><div class="turn"><span class="tn">14</span><span class="spk">Alex:</span><p>どうしてそんなに違うと思う？ 対面の会議でも同じことが起きるんじゃない？</p></div><div class="turn"><span class="tn">15</span><span class="spk">Chris:</span><p>そうでもないんだ。目の前に座っていると、誰かが大事な話をしようとしているときにそれがわかりやすいからだと思う。</p></div><div class="turn"><span class="tn">16</span><span class="spk">Alex:</span><p>身ぶりをするとか、そういうこと？</p></div><div class="turn"><span class="tn">17</span><span class="spk">Chris:</span><p>そうだけど、それだけじゃないと思う。たとえば、僕が何か言いたいときは、チームリーダーと目を合わせようとする。いったん彼の注意を引ければ、僕に言いたいことがあると彼はわかってくれて、発言させてくれる。でもオンラインではそうはいかないんだ。</p></div><div class="turn"><span class="tn">18</span><span class="spk">Alex:</span><p>チャット機能を使って、彼に個別にメッセージを送ればいいんじゃない？ それなら同じような効果があるはずだよ。</p></div><div class="turn"><span class="tn">19</span><span class="spk">Chris:</span><p>前はそうしていたんだけど、マネージャーたちにやめるよう言われたんだ。うっかりグループ全体にメッセージを送ってしまう人がいて。<span class="ins-ja">その中には本題と関係ないものもあって、それが問題視されたんだ。</span>それに、同時にメッセージを打ったり読んだりしていたら、何か大事なことを聞き逃すかもしれないとも考えたんだよ。</p></div><div class="turn"><span class="tn">20</span><span class="spk">Alex:</span><p>うわあ、君の職場はかなり厳しそうだね。同情するよ！</p></div><div class="turn"><span class="tn">21</span><span class="spk">Chris:</span><p>うん、本当にそうなんだ。でも仕事は大好きだから、今すぐ転職しようとは思わないけどね。</p></div></div>
+</section>
+<section class="sec page">
+  <h2><span class="num">3</span>文構造（S・V・O・C 書き込み）</h2>
+  <div class="legend togi">
+    <div><b>記号の見方</b>（『英文読解戦略』プリントの表記に合わせています）</div>
+    <div><span class="main"><span class="tag"><span>S</span></span>S</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>V</span> <span class="main"><span class="tag"><span>O</span></span>O</span> <span class="main mm"><span class="tag"><span>M</span></span>M</span>　<b>主節（レベル①）</b>：黄色＝S・V・O・C、緑色＝M。ラベルは丸囲み</div>
+    <div>V の右下：<b>i</b>＝自動詞（Vi）、<b>t</b>＝他動詞（Vt）</div>
+    <div><b>従属節（レベル②③…）</b>：S'・V'・O'…（さらに内側は S''・V''…）。名詞が欠けている位置は <span class="gap">●</span></div>
+    <div><b>準動詞</b>：ing・to do の内側は (V)(O)(M)　　<span class="br">[ ]</span> 名詞のカタマリ　<span class="br">( )</span> 形容詞のカタマリ　<span class="br">&lt; &gt;</span> 副詞のカタマリ</div>
+    <div>仮S・真S／仮O・真O：形式主語・形式目的語の it と、その中身</div>
+  </div>
+  <p class="small">あいさつや短い応答（Are you serious? など）以外の文を取り上げています。枠が太い文が挿入文です。</p>
+  <h3 class="ph">発言 1（Chris）</h3>
+<div class="sent">
+  <div class="sn">1</div>
+  <div class="pattern">SVC（第2文型）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>I</span><span class="main"><span class="tag nudge"><span>V</span></span>&#x27;m really getting</span> <span class="main"><span class="tag"><span>C</span></span>sick <span class="br">&lt;</span>of them<span class="br">&gt;</span></span>.</div>
+  <ul class="notes"><li>get＋形容詞「〜になる」の SVC。be getting と進行形なので「だんだん〜になってきている」。</li><li>be sick of 〜「〜にうんざりしている」。them＝online meetings。</li></ul>
+</div><h3 class="ph">発言 2（Alex）</h3>
+<div class="sent">
+  <div class="sn">2</div>
+  <div class="pattern">SV ＋ SVO（so で等位接続）</div>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span>Well</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>as <span class="sub"><span class="tag"><span>S'</span></span>you</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>know</span><span class="br">&gt;</span></span>, <span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>work</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>from home<span class="br">&gt;</span></span> <span class="main mm"><span class="tag"><span>M</span></span>three days a week</span>, so <span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>have</span> <span class="main"><span class="tag"><span>O</span></span>them</span> <span class="main mm"><span class="tag"><span>M</span></span>pretty regularly</span>.</div>
+  <ul class="notes"><li>as you know「ご存じのとおり」。three days a week の a は「〜につき」（＝per）。</li><li>pretty は副詞「かなり」。them＝online meetings。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">3</div>
+  <div class="pattern">SVC ＋ SVO（but で等位接続）</div>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>Most of the time<span class="br">&gt;</span></span> <span class="main"><span class="tag"><span>S</span></span>they</span> <span class="main"><span class="tag"><span>V</span></span>are</span> <span class="main"><span class="tag"><span>C</span></span>not too bad</span>, but <span class="main mm"><span class="tag"><span>M</span></span>occasionally</span> <span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>have</span> <span class="main"><span class="tag"><span>O</span></span>a really long one</span>.</div>
+  <ul class="notes"><li>not too 〜「それほど〜ない」。one は不定代名詞で a meeting（＝an online meeting）の代わり。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">4</div>
+  <div class="pattern">SVO（第3文型）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>It</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>doesn&#x27;t bother</span> <span class="main"><span class="tag"><span>O</span></span>me</span> <span class="main mm"><span class="tag"><span>M</span></span>much</span> <span class="main mm"><span class="tag"><span>M</span></span>though</span>.</div>
+  <ul class="notes"><li>bother「〜を悩ませる」。文末の though は副詞「でも、〜だけどね」（口語）。</li></ul>
+</div><h3 class="ph">発言 3（Chris）</h3>
+<div class="sent">
+  <div class="sn">5</div>
+  <div class="pattern">SVOC（仮目的語）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>find</span> <span class="main"><span class="tag"><span><small>仮</small>O</span></span>it</span> <span class="main"><span class="tag nudge2"><span>C</span></span>hard</span> <span class="main"><span class="tag"><span><small>真</small>O</span></span><span class="br">[</span>to concentrate<span class="br">]</span></span>.</div>
+  <ul class="notes"><li>find it 形容詞 to do「〜するのは…だと思う」。it は仮目的語で、真の目的語は to concentrate。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">6</div>
+  <div class="pattern">SV（第1文型）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>I</span><span class="main"><span class="tag nudge"><span>V<small>i</small></span></span>&#x27;m always thinking</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>about <span class="br">[</span>what <span class="sub"><span class="tag"><span>S'</span></span>I</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>need</span> <span class="sub"><span class="tag"><span>O'</span></span><span class="br">[</span>to <span class="lv3"><span class="tag"><span>(V)</span></span>do</span> <span class="gap"><span class="tag"><span>(O)欠</span></span>●</span><span class="br">]</span></span> <span class="sub"><span class="tag"><span>M'</span></span><span class="br">&lt;</span>when <span class="sub"><span class="tag"><span>S''</span></span>I</span> <span class="sub"><span class="tag"><span>V''<small>i</small></span></span>get</span> <span class="sub"><span class="tag"><span>M''</span></span>back</span> <span class="sub"><span class="tag"><span>M''</span></span><span class="br">&lt;</span>to the real world<span class="br">&gt;</span></span><span class="br">&gt;</span></span><span class="br">]</span><span class="br">&gt;</span></span>.</div>
+  <ul class="notes"><li>what は関係代名詞「〜すること」。what 節の中で do の目的語が欠けている（●）。</li><li>the real world「現実の世界」＝オンライン会議が終わった後の“本当の”仕事。この言い方に Alex が What do you mean by the real world? と突っ込む。</li></ul>
+</div><h3 class="ph">発言 4（Alex）</h3>
+<div class="sent">
+  <div class="sn">7</div>
+  <div class="pattern">SVO（O＝名詞節）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>don&#x27;t think</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span><span class="sub"><span class="tag nudge"><span>S'</span></span>online meetings</span> <span class="sub"><span class="tag"><span>V'</span></span>are</span> <span class="sub"><span class="tag"><span>C'</span></span>that much different <span class="br">&lt;</span>to actual meetings<span class="br">&gt;</span></span><span class="br">]</span></span>.</div>
+  <ul class="notes"><li>think の後ろの接続詞 that が省略されている。英語では「〜でないと思う」を I don&#x27;t think 〜 と think の側で否定するのがふつう。</li><li>that much は副詞「それほど」。different to 〜 はイギリス英語で different from 〜 と同じ意味。</li></ul>
+</div>
+<div class="sent is-ins">
+  <div class="sn">8</div>
+  <div class="pattern">SVO（第3文型）</div><span class="insb">挿入文 4</span>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span>In fact</span>, <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>in many ways<span class="br">&gt;</span></span> <span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>prefer</span> <span class="main"><span class="tag"><span>O</span></span>them</span>.</div>
+  <ul class="notes"><li>【挿入文4】In fact「実際（は）」は前の発言を強めて、さらに踏み込むときの表現。</li><li>prefer「〜のほうを好む」。them＝online meetings（比べる相手は actual meetings）。</li></ul>
+</div><h3 class="ph">発言 6（Alex）</h3>
+<div class="sent">
+  <div class="sn">9</div>
+  <div class="pattern">There＋V＋S ＋ SVC（and で等位接続）</div>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>When <span class="sub"><span class="tag"><span>S'</span></span>we</span> <span class="sub"><span class="tag"><span>V'<small>i</small></span></span>meet</span> <span class="sub"><span class="tag"><span>M'</span></span><span class="br">&lt;</span>in the office<span class="br">&gt;</span></span><span class="br">&gt;</span></span>, there <span class="main"><span class="tag"><span>V<small>i</small></span></span>is</span> <span class="main"><span class="tag"><span>S</span></span>a lot of chatting</span> and <span class="main"><span class="tag"><span>S</span></span>things</span> <span class="main"><span class="tag"><span>V</span></span>go</span> <span class="main"><span class="tag"><span>C</span></span>off topic</span>.</div>
+  <ul class="notes"><li>There is 〜 は S が後ろ（a lot of chatting）。go off topic「話が脱線する」は go＋C「〜になる」の形。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">10</div>
+  <div class="pattern">SVO（第3文型）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>People</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>bring in</span> <span class="main"><span class="tag"><span>O</span></span>some cookies</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>from a place <span class="br">(</span><span class="sub"><span class="tag nudge"><span>S'</span></span>they</span> <span class="sub"><span class="tag"><span>V'<small>i</small></span></span>went</span> <span class="sub"><span class="tag"><span>M'</span></span><span class="br">&lt;</span>in the weekend<span class="br">&gt;</span></span><span class="br">)</span><span class="br">&gt;</span></span>.</div>
+  <ul class="notes"><li>a place の後ろに関係詞が省略されている（a place (that) they went (to) …）。本来は go to a place なので to が必要だが、会話では省かれることがある。</li><li>in the weekend はイギリス英語（アメリカ英語では on the weekend）。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">11</div>
+  <div class="pattern">SV（第1文型）</div>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>Before <span class="sub"><span class="tag"><span>S'</span></span>you</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>know</span> <span class="sub"><span class="tag"><span>O'</span></span>it</span><span class="br">&gt;</span></span>, <span class="main"><span class="tag"><span>S</span></span>30 minutes</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>has gone by</span>.</div>
+  <ul class="notes"><li>Before you know it「あっという間に」。</li><li>30 minutes を「30分という一つの時間」とみているので単数扱い（has）。go by「（時間が）過ぎる」。</li></ul>
+</div><h3 class="ph">発言 7（Chris）</h3>
+<div class="sent">
+  <div class="sn">12</div>
+  <div class="pattern">SVO（否定疑問／O の中は仮S・真S）</div>
+  <div class="en togi">But don&#x27;t <span class="main"><span class="tag"><span>S</span></span>you</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>think</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span>that <span class="sub"><span class="tag"><span><small>仮</small>S'</span></span>it</span><span class="sub"><span class="tag nudge"><span>V'</span></span>&#x27;s</span> <span class="sub"><span class="tag"><span>C'</span></span>difficult</span> <span class="sub"><span class="tag"><span><small>真</small>S'</span></span><span class="br">[</span>to <span class="lv3"><span class="tag"><span>(V)</span></span>communicate</span> <span class="lv3"><span class="tag"><span>(M)</span></span>smoothly</span> <span class="lv3"><span class="tag"><span>(M)</span></span>online</span><span class="br">]</span></span><span class="br">]</span></span>?</div>
+  <ul class="notes"><li>Don&#x27;t you think 〜?「〜だと思わない？」と同意を求める否定疑問文。</li><li>it は仮主語、to communicate 以下が真主語。</li></ul>
+</div><h3 class="ph">発言 8（Alex）</h3>
+<div class="sent">
+  <div class="sn">13</div>
+  <div class="pattern">SVOC ＋ SVC（so で等位接続）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>She</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>keeps</span> <span class="main"><span class="tag"><span>O</span></span>most meetings</span> <span class="main"><span class="tag"><span>C</span></span>very small</span>, so <span class="main"><span class="tag"><span>S</span></span>only the people <span class="br">(</span>who <span class="gap"><span class="tag"><span>S&#x27;欠</span></span>●</span> <span class="sub"><span class="tag"><span>M'</span></span>definitely</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>need</span> <span class="sub"><span class="tag"><span>O'</span></span><span class="br">[</span>to be there<span class="br">]</span></span><span class="br">)</span></span> <span class="main"><span class="tag"><span>V</span></span>are</span> <span class="main"><span class="tag"><span>C</span></span>present</span>.</div>
+  <ul class="notes"><li>keep O C「O を C の状態に保つ」。</li><li>who は主格の関係代名詞。present は形容詞「出席している」。</li></ul>
+</div><h3 class="ph">発言 9（Chris）</h3>
+<div class="sent is-ins">
+  <div class="sn">14</div>
+  <div class="pattern">SVO（O＝不定詞）</div><span class="insb">挿入文 5</span>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>When <span class="sub"><span class="tag"><span>S'</span></span>we</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>are making</span> <span class="sub"><span class="tag"><span>O'</span></span>important decisions</span><span class="br">&gt;</span></span>, <span class="main"><span class="tag"><span>S</span></span>they</span> <span class="main mm"><span class="tag"><span>M</span></span>all</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>want</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span>to <span class="lv3"><span class="tag"><span>(V)</span></span>have</span> <span class="lv3"><span class="tag"><span>(O)</span></span>their say</span><span class="br">]</span></span>.</div>
+  <ul class="notes"><li>【挿入文5】they＝直前の over 30 members。they all「彼ら全員」（all は they と同格）。</li><li>have one&#x27;s say「自分の言い分を言う」。say は名詞。</li></ul>
+</div><h3 class="ph">発言 10（Alex）</h3>
+<div class="sent">
+  <div class="sn">15</div>
+  <div class="pattern">SVC（第2文型）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>That</span> <span class="main"><span class="tag"><span>V</span></span>sounds</span> <span class="main"><span class="tag"><span>C</span></span>rough</span>.</div>
+  <ul class="notes"><li>sound＋形容詞「〜に聞こえる、〜そうだ」。rough「つらい、大変な」。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">16</div>
+  <div class="pattern">SV（第1文型）</div>
+  <div class="en togi">How do <span class="main"><span class="tag"><span>S</span></span>you</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>manage</span>?</div>
+  <ul class="notes"><li>manage は自動詞で「なんとかやっていく、うまく対処する」。「30人全員が発言したがる会議をどうさばいているのか」という質問。</li></ul>
+</div><h3 class="ph">発言 11（Chris）</h3>
+<div class="sent">
+  <div class="sn">17</div>
+  <div class="pattern">SV（第1文型）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>It</span> <span class="main mm"><span class="tag"><span>M</span></span>usually</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>goes</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>in order of seniority<span class="br">&gt;</span></span>.</div>
+  <ul class="notes"><li>It＝発言の順番（会議の進め方）。in order of seniority「年功序列の順に」。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">18</div>
+  <div class="pattern">SV ＋ 省略</div>
+  <div class="en togi">So, <span class="main"><span class="tag"><span>S</span></span>my boss</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>will speak</span> <span class="main mm"><span class="tag"><span>M</span></span>first</span>, and then <span class="main"><span class="tag"><span>S</span></span>the group managers</span>, and so on.</div>
+  <ul class="notes"><li>and then the group managers (will speak) と、くり返しの V が省略されている。</li><li>will は「（いつも）〜するものだ」という習性・習慣。and so on「〜など」。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">19</div>
+  <div class="pattern">SVO ＋ SV（so で等位接続）</div>
+  <div class="en togi">But <span class="main mm"><span class="tag"><span>M</span></span>quite often</span> <span class="main"><span class="tag"><span>S</span></span>one <span class="br">(</span>of the less experienced members<span class="br">)</span></span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>will have</span> <span class="main"><span class="tag"><span>O</span></span>a good idea</span>, so <span class="main"><span class="tag"><span>S</span></span>we</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>have to start</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>at the top<span class="br">&gt;</span></span> <span class="main mm"><span class="tag"><span>M</span></span>all over again</span>.</div>
+  <ul class="notes"><li>one of 〜「〜のうちの一人」。less experienced「経験の浅い」。</li><li>start at the top「（年功序列の）一番上から始める」。all over again「もう一度最初から」。</li></ul>
+</div><h3 class="ph">発言 12（Alex）</h3>
+<div class="sent is-ins">
+  <div class="sn">20</div>
+  <div class="pattern">SVO（O＝名詞節）</div><span class="insb">挿入文 3</span>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span>Now</span> <span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>can see</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span>why <span class="sub"><span class="tag"><span>S'</span></span>it</span><span class="sub"><span class="tag nudge"><span>V'<small>t</small></span></span>&#x27;s driving</span> <span class="sub"><span class="tag"><span>O'</span></span>you</span> <span class="sub"><span class="tag"><span>C'</span></span>crazy</span><span class="br">]</span></span>.</div>
+  <ul class="notes"><li>【挿入文3】see は「わかる」。why 節は「なぜ〜か」という名詞節（間接疑問）。</li><li>drive O crazy「O をひどくいらだたせる」（SVOC）。it＝やり直しが起こる会議の状況。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">21</div>
+  <div class="pattern">SVC（第2文型）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>That</span> <span class="main"><span class="tag"><span>V</span></span>must be</span> <span class="main"><span class="tag"><span>C</span></span>frustrating</span>.</div>
+  <ul class="notes"><li>must は推量「〜にちがいない」。frustrating「（人を）イライラさせる」。</li></ul>
+</div><h3 class="ph">発言 13（Chris）</h3>
+<div class="sent">
+  <div class="sn">22</div>
+  <div class="pattern">SV（第1文型）</div>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>During one <span class="br">(</span><span class="sub"><span class="tag nudge"><span>S'</span></span>we</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>had</span> <span class="gap"><span class="tag"><span>O&#x27;欠</span></span>●</span> <span class="sub"><span class="tag"><span>M'</span></span>the other day</span><span class="br">)</span><span class="br">&gt;</span></span>, <span class="main"><span class="tag"><span>S</span></span>we</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>stopped</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>for lunch<span class="br">&gt;</span></span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>because <span class="sub"><span class="tag"><span>S'</span></span>it</span> <span class="sub"><span class="tag"><span>V'<small>i</small></span></span>was taking</span> <span class="sub"><span class="tag"><span>M'</span></span>so long</span><span class="br">&gt;</span></span>.</div>
+  <ul class="notes"><li>one＝an online meeting。one の後ろに関係代名詞が省略され、had の目的語が欠けている（●）。the other day「先日」。</li><li>stop for lunch「昼食のために（会議を）中断する」。it was taking so long「（会議が）とても長くかかっていた」。</li></ul>
+</div>
+<div class="sent is-ins">
+  <div class="sn">23</div>
+  <div class="pattern">SVC（第2文型）</div><span class="insb">挿入文 1</span>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>It</span> <span class="main"><span class="tag"><span>V</span></span>was</span> <span class="main mm"><span class="tag"><span>M</span></span>never</span> <span class="main"><span class="tag"><span>C</span></span>like this</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>when <span class="sub"><span class="tag"><span>S'</span></span>we</span> <span class="sub"><span class="tag"><span>V'<small>i</small></span></span>met</span> <span class="sub"><span class="tag"><span>M'</span></span><span class="br">&lt;</span>in the office<span class="br">&gt;</span></span><span class="br">&gt;</span></span>.</div>
+  <ul class="notes"><li>【挿入文1】It は漠然と状況を指す it。like this「このような」は前置詞句で C になっている。</li><li>this＝昼休みをはさむほど会議が長引くこと。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">24</div>
+  <div class="pattern">SVC（仮S・真S／仮定法過去完了）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span><small>仮</small>S</span></span>It</span> <span class="main"><span class="tag nudge2"><span>V</span></span>would have been</span> <span class="main"><span class="tag"><span>C</span></span>unthinkable</span> <span class="main"><span class="tag"><span><small>真</small>S</span></span><span class="br">[</span>to <span class="lv3"><span class="tag"><span>(V)</span></span>have</span> <span class="lv3"><span class="tag"><span>(O)</span></span>a meeting</span> <span class="lv3"><span class="tag"><span>(M)</span></span><span class="br">&lt;</span>for over three hours<span class="br">&gt;</span></span><span class="br">]</span></span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>unless <span class="sub"><span class="tag"><span>S'</span></span>it</span> <span class="sub"><span class="tag"><span>V'</span></span>was</span> <span class="sub"><span class="tag"><span>C'</span></span>something very important</span><span class="br">&gt;</span></span>.</div>
+  <ul class="notes"><li>It は仮主語、to have 以下が真主語。</li><li>would have been は仮定法過去完了。if 節はなく、「（オフィスで集まっていた頃なら）」という条件が前文の when we met in the office に含まれている。</li><li>unless 節は「よほど重要なことでない限り」という当時の事実としての条件なので、直説法の was。something＋形容詞は後ろから修飾する。</li></ul>
+</div><h3 class="ph">発言 14（Alex）</h3>
+<div class="sent">
+  <div class="sn">25</div>
+  <div class="pattern">SVO（O＝名詞節）</div>
+  <div class="en togi">Why do <span class="main"><span class="tag"><span>S</span></span>you</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>think</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span>it&#x27;s so different<span class="br">]</span></span>?</div>
+  <ul class="notes"><li>Why do you think 〜?「なぜ〜だと思うの？」。O の名詞節の中は it（S&#x27;）&#x27;s（V&#x27;）so different（C&#x27;）。</li><li>it＝オンラインと対面の会議の進み方の違い。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">26</div>
+  <div class="pattern">SV（否定疑問）</div>
+  <div class="en togi">Wouldn&#x27;t <span class="main"><span class="tag"><span>S</span></span>the same thing</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>happen</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>in your face-to-face meetings<span class="br">&gt;</span></span>?</div>
+  <ul class="notes"><li>Wouldn&#x27;t 〜?「〜するのではないだろうか」。would は控えめな推量。</li></ul>
+</div><h3 class="ph">発言 15（Chris）</h3>
+<div class="sent">
+  <div class="sn">27</div>
+  <div class="pattern">SVO（O の中は SVC、C の中に仮S・真S）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>think</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span>it&#x27;s <span class="sub"><span class="tag"><span>C'</span></span><span class="br">&lt;</span>because <span class="sub"><span class="tag"><span><small>仮</small>S''</span></span>it</span>&#x27;s <span class="sub"><span class="tag nudge2"><span>C''</span></span>easier</span> <span class="sub"><span class="tag"><span><small>真</small>S''</span></span><span class="br">[</span>to <span class="lv3"><span class="tag"><span>(V)</span></span>tell</span> <span class="lv3"><span class="tag"><span>(O)</span></span><span class="br">[</span>when someone has something important <span class="br">(</span>to share <span class="gap"><span class="tag"><span>O欠</span></span>●</span><span class="br">)</span><span class="br">]</span></span><span class="br">]</span></span> <span class="sub"><span class="tag"><span>M''</span></span><span class="br">&lt;</span>when they are sitting right in front of you<span class="br">&gt;</span></span><span class="br">&gt;</span></span><span class="br">]</span></span>.</div>
+  <ul class="notes"><li>it&#x27;s because 〜「それは〜だからだ」。O の名詞節の中は it（S&#x27;）&#x27;s（V&#x27;）because 〜（C&#x27;）で、because 節が C の位置にきている。</li><li>because 節の中は仮S・真S の形：it（仮S&#x27;&#x27;）&#x27;s（V&#x27;&#x27;）easier（C&#x27;&#x27;）to tell 〜（真S&#x27;&#x27;）。</li><li>1つ目の when は tell の O になる名詞節「いつ〜か」。2つ目の when は副詞節「〜するとき」。tell は「わかる、見分ける」。</li><li>something important to share：to share は形容詞的用法で、share の目的語が欠けている。they は someone を受ける単数の they。</li></ul>
+</div><h3 class="ph">発言 16（Alex）</h3>
+<div class="sent">
+  <div class="sn">28</div>
+  <div class="pattern">SVO（第3文型）</div>
+  <div class="en togi">Do <span class="main"><span class="tag"><span>S</span></span>you</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>mean</span> <span class="main"><span class="tag"><span>O</span></span>like making a gesture</span>?</div>
+  <ul class="notes"><li>like は口語で「たとえば〜みたいな」。making a gesture「身ぶりをすること」（動名詞）。</li></ul>
+</div><h3 class="ph">発言 17（Chris）</h3>
+<div class="sent">
+  <div class="sn">29</div>
+  <div class="pattern">SVO（O＝名詞節）</div>
+  <div class="en togi">Yes, but <span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>think</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span><span class="sub"><span class="tag nudge"><span>S'</span></span>it</span><span class="sub"><span class="tag nudge"><span>V'</span></span>&#x27;s</span> <span class="sub"><span class="tag"><span>M'</span></span>also</span> <span class="sub"><span class="tag"><span>C'</span></span>much more than that</span><span class="br">]</span></span>.</div>
+  <ul class="notes"><li>it＝対面だと「大事な話がある」とわかること。that＝making a gesture。「身ぶり以上のものだ」。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">30</div>
+  <div class="pattern">SVO（O＝不定詞）</div>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span>For example</span>, <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>when <span class="sub"><span class="tag"><span>S'</span></span>I</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>want</span> <span class="sub"><span class="tag"><span>O'</span></span><span class="br">[</span>to <span class="lv3"><span class="tag"><span>(V)</span></span>say</span> <span class="lv3"><span class="tag"><span>(O)</span></span>something</span><span class="br">]</span></span><span class="br">&gt;</span></span>, <span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>try</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span>to <span class="lv3"><span class="tag"><span>(V)</span></span>make</span> <span class="lv3"><span class="tag"><span>(O)</span></span>eye contact</span> <span class="lv3"><span class="tag"><span>(M)</span></span><span class="br">&lt;</span>with my team leader<span class="br">&gt;</span></span><span class="br">]</span></span>.</div>
+  <ul class="notes"><li>try to do「〜しようとする」。make eye contact with 〜「〜と目を合わせる」。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">31</div>
+  <div class="pattern">SVO ＋ SVOO（and で等位接続）</div>
+  <div class="en togi"><span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>Once <span class="sub"><span class="tag"><span>S'</span></span>I</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>can catch</span> <span class="sub"><span class="tag"><span>O'</span></span>his attention</span><span class="br">&gt;</span></span>, <span class="main"><span class="tag"><span>S</span></span>he</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>knows</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span>that <span class="sub"><span class="tag"><span>S'</span></span>I</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>have</span> <span class="sub"><span class="tag"><span>O'</span></span>something <span class="br">(</span>to contribute<span class="br">)</span></span><span class="br">]</span></span>, and <span class="main"><span class="tag"><span>S</span></span>he</span><span class="main"><span class="tag nudge"><span>V<small>t</small></span></span>&#x27;ll give</span> <span class="main"><span class="tag"><span>O</span></span>me</span> <span class="main"><span class="tag"><span>O</span></span>the floor</span>.</div>
+  <ul class="notes"><li>Once は接続詞「いったん〜すると」。his＝my team leader（直前の文と直結）。</li><li>something to contribute「（会議に）提供できること＝言いたいこと」。</li><li>give O the floor「O に発言権を与える」（SVOO）。the floor は「（議場での）発言権」。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">32</div>
+  <div class="pattern">SV（第1文型）</div>
+  <div class="en togi">But <span class="main"><span class="tag"><span>S</span></span>it</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>doesn&#x27;t work</span> <span class="main mm"><span class="tag"><span>M</span></span>that way</span> <span class="main mm"><span class="tag"><span>M</span></span>online</span>.</div>
+  <ul class="notes"><li>work は自動詞「うまくいく」。that way「そのように」は副詞的に使う名詞句。</li></ul>
+</div><h3 class="ph">発言 18（Alex）</h3>
+<div class="sent">
+  <div class="sn">33</div>
+  <div class="pattern">SVO（否定疑問／分詞構文）</div>
+  <div class="en togi">Couldn&#x27;t <span class="main"><span class="tag"><span>S</span></span>you</span> <span class="main mm"><span class="tag"><span>M</span></span>just</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>send</span> <span class="main"><span class="tag"><span>O</span></span>a private text message</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>to him<span class="br">&gt;</span></span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span><span class="lv3"><span class="tag nudge"><span>(V)</span></span>using</span> <span class="lv3"><span class="tag"><span>(O)</span></span>the chat function</span><span class="br">&gt;</span></span>?</div>
+  <ul class="notes"><li>Couldn&#x27;t you 〜?「〜できないの？」は提案のニュアンス。just「ちょっと、単に」。</li><li>using 〜 は分詞構文（手段）「〜を使って」。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">34</div>
+  <div class="pattern">SVO（第3文型）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>That</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>should have</span> <span class="main"><span class="tag"><span>O</span></span>a similar effect</span>.</div>
+  <ul class="notes"><li>should は推量「〜のはずだ」。a similar effect＝アイコンタクトと同じような効果。</li></ul>
+</div><h3 class="ph">発言 19（Chris）</h3>
+<div class="sent">
+  <div class="sn">35</div>
+  <div class="pattern">SVO ＋ SVOC（but で等位接続）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>We</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>used to do</span> <span class="main"><span class="tag"><span>O</span></span>that</span>, but <span class="main"><span class="tag"><span>S</span></span>the managers</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>asked</span> <span class="main"><span class="tag"><span>O</span></span>us</span> <span class="main"><span class="tag"><span>C</span></span><span class="br">[</span>not to<span class="br">]</span></span>.</div>
+  <ul class="notes"><li>used to do「以前は〜していた」。that＝チャットで個別にメッセージを送ること。</li><li>ask O to do「O に〜するよう頼む」の否定 ask O not to do。not to の後ろの do that が省略された代不定詞。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">36</div>
+  <div class="pattern">SVO（第3文型）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>Some people</span> <span class="main mm"><span class="tag"><span>M</span></span>accidentally</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>sent</span> <span class="main"><span class="tag"><span>O</span></span>messages</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>to the entire group<span class="br">&gt;</span></span>.</div>
+  <ul class="notes"><li>accidentally「うっかり、誤って」。the entire group「グループ全体」。</li></ul>
+</div>
+<div class="sent is-ins">
+  <div class="sn">37</div>
+  <div class="pattern">SVC ＋ SVO（so で等位接続）</div><span class="insb">挿入文 2</span>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>Some <span class="br">(</span>of them<span class="br">)</span></span> <span class="main"><span class="tag"><span>V</span></span>were</span> <span class="main"><span class="tag"><span>C</span></span>off topic</span>, so <span class="main"><span class="tag"><span>S</span></span>that</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>caused</span> <span class="main"><span class="tag"><span>O</span></span>some concern</span>.</div>
+  <ul class="notes"><li>【挿入文2】them＝直前の messages。off topic「本題から外れて」は C。</li><li>that＝「本題と関係ないメッセージが全員に送られたこと」。cause concern「懸念を引き起こす」。</li></ul>
+</div>
+<div class="sent">
+  <div class="sn">38</div>
+  <div class="pattern">SVO（O＝名詞節）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>They</span> <span class="main mm"><span class="tag"><span>M</span></span>also</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>thought</span> <span class="main"><span class="tag"><span>O</span></span><span class="br">[</span><span class="sub"><span class="tag nudge"><span>S'</span></span>we</span> <span class="sub"><span class="tag"><span>V'<small>t</small></span></span>might miss</span> <span class="sub"><span class="tag"><span>O'</span></span>something important</span> <span class="sub"><span class="tag"><span>M'</span></span><span class="br">&lt;</span>if <span class="sub"><span class="tag"><span>S''</span></span>we</span> <span class="sub"><span class="tag"><span>V''<small>t</small></span></span>were typing or reading</span> <span class="sub"><span class="tag"><span>O''</span></span>messages</span> <span class="sub"><span class="tag"><span>M''</span></span><span class="br">&lt;</span>at the same time<span class="br">&gt;</span></span><span class="br">&gt;</span></span><span class="br">]</span></span>.</div>
+  <ul class="notes"><li>They＝the managers。also で「チャット禁止の理由」を追加している（理由① 2 の concern、理由② 聞き逃し）。</li><li>might・were は thought（過去）に合わせた時制の一致。仮定法ではない。</li></ul>
+</div><h3 class="ph">発言 20（Alex）</h3>
+<div class="sent">
+  <div class="sn">39</div>
+  <div class="pattern">SVC（第2文型）</div>
+  <div class="en togi">Wow, <span class="main"><span class="tag"><span>S</span></span>your workplace</span> <span class="main"><span class="tag"><span>V</span></span>seems</span> <span class="main"><span class="tag"><span>C</span></span>pretty strict</span>.</div>
+  <ul class="notes"><li>seem＋形容詞「〜のようだ」。strict「厳しい」。</li></ul>
+</div><h3 class="ph">発言 21（Chris）</h3>
+<div class="sent">
+  <div class="sn">40</div>
+  <div class="pattern">SVO ＋ SV（so で等位接続）</div>
+  <div class="en togi"><span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>t</small></span></span>do love</span> <span class="main"><span class="tag"><span>O</span></span>my job</span> <span class="main mm"><span class="tag"><span>M</span></span>though</span>, so <span class="main"><span class="tag"><span>S</span></span>I</span> <span class="main"><span class="tag"><span>V<small>i</small></span></span>wouldn&#x27;t think</span> <span class="main mm"><span class="tag"><span>M</span></span><span class="br">&lt;</span>about <span class="br">[</span><span class="lv3"><span class="tag nudge"><span>(V)</span></span>changing</span> <span class="lv3"><span class="tag"><span>(O)</span></span>companies</span><span class="br">]</span><span class="br">&gt;</span></span> <span class="main mm"><span class="tag"><span>M</span></span>just yet</span>.</div>
+  <ul class="notes"><li>do love の do は強調の助動詞「本当に大好きだ」。</li><li>change companies「転職する」（会社を2つ行き来するので複数形）。not 〜 just yet「今のところまだ〜ない」。would は控えめな言い方。</li></ul>
+</div>
+</section>
+<section class="sec page">
+  <h2><span class="num">4</span>会話の流れ（論理展開）</h2>
+  <h3>場面ごとの流れ</h3>
+  
+<div class="lg">
+  <div class="lg-h"><span class="plabel">発言 1〜3</span><span class="role">導入：オンライン会議への態度の違い</span></div>
+  <div class="lg-b"><p class="flow">Chris「オンライン会議にうんざり」⇔ Alex「長いのもあるが気にならない」→ Chris「集中できない、“現実の世界”に戻ってからのことばかり考える」。</p><p class="func">▶ 二人の立場の対比（Chris＝否定的／Alex＝肯定的）が会話全体の軸になる。</p></div>
+</div>
+<div class="lg">
+  <div class="lg-h"><span class="plabel">発言 4〜6</span><span class="role">Alex の主張：むしろオンラインがよい</span></div>
+  <div class="lg-b"><p class="flow">Alex「実際の会議とそれほど違わない」→【A＝4】「むしろオンラインのほうが好き」→ Chris「本気？」→ Alex「オフィスはクッキーや旅行の話で脱線し、気づくと30分。オンラインではそうならない」。</p><p class="func">▶ Are you serious? という驚きの反応が、直前に“意外な発言”（4）がある手がかり。</p></div>
+</div>
+<div class="lg">
+  <div class="lg-h"><span class="plabel">発言 7〜13</span><span class="role">Chris の問題：大人数のオンライン会議</span></div>
+  <div class="lg-b"><p class="flow">Chris「全員が同時に話そうとする」→ Alex「うちの上司は4、5人に絞る」→ Chris「うちは30人以上」→【C＝5】「全員が発言したがる」→ Alex「どう回している？」→ Chris「年功序列で発言、若手の好アイデアで最初からやり直し」→【D＝3】Alex「頭にくる理由がわかった」→ Chris「昼休みをはさんだ」→【E＝1】「オフィスではこんなことはなかった」→「3時間なんて考えられなかった」。</p><p class="func">▶ 人数の対比（4、5人 ⇔ 30人以上）と、長さの対比（オンラインで3時間 ⇔ オフィスではありえない）。3つの空所がこの段に集中している。</p></div>
+</div>
+<div class="lg">
+  <div class="lg-h"><span class="plabel">発言 14〜17</span><span class="role">原因の分析：対面だと発言の合図が伝わる</span></div>
+  <div class="lg-b"><p class="flow">Alex「なぜ違う？」→ Chris「目の前にいれば大事な話があるとわかる」→ Alex「身ぶり？」→ Chris「それ以上。アイコンタクトでリーダーの注意を引けば発言させてもらえる。オンラインではそうはいかない」。</p><p class="func">▶ 空所 F・G は直後の発言と直結しているので何も入らない。</p></div>
+</div>
+<div class="lg">
+  <div class="lg-h"><span class="plabel">発言 18〜19</span><span class="role">代案と却下</span></div>
+  <div class="lg-b"><p class="flow">Alex「チャットで個別に送れば？」→ Chris「前はそうしたがマネージャーに禁止された」：理由①うっかり全体送信 →【H＝2】本題と関係ないものもあり問題視された／理由② also 同時に打つと聞き逃す。</p><p class="func">▶ They also thought の also が「理由が2つ目」であることを示す。</p></div>
+</div>
+<div class="lg">
+  <div class="lg-h"><span class="plabel">発言 20〜21</span><span class="role">結び</span></div>
+  <div class="lg-b"><p class="flow">Alex「厳しい職場だね、同情するよ」→ Chris「本当に。でも仕事は大好きだから、まだ転職は考えない」。</p><p class="func">▶ 不満を述べてきた Chris が、最後に前向きな一言で会話を締める。</p></div>
+</div>
+  <h3>全体の構図</h3>
+  <div class="overview">
+    <div class="block"><div class="bh">Chris（オンライン会議が苦手）</div>
+      <p>30人以上の大人数・全員が発言したがる・年功序列で順番待ち・やり直し<br>→ 3時間以上かかり昼休憩まで。アイコンタクトが使えず、チャットも禁止。</p></div>
+    <div class="arrow">⇕ 対比</div>
+    <div class="block"><div class="bh">Alex（オンライン会議のほうが好き）</div>
+      <p>上司が4、5人に絞る・脱線しない<br>→ オフィスの会議（雑談で30分）よりスムーズ。</p></div>
+    <div class="arrow">▼</div>
+    <div class="block conclusion"><div class="bh">ポイント</div>
+      <p>オンライン会議の良し悪しは「形式」ではなく、人数や進め方などの運営しだい。<br>Chris は職場の厳しさに不満を言いつつも、仕事そのものは好きなので転職は考えていない。</p></div>
+  </div>
+  <h3>解き方のポイント</h3>
+  <ul class="points"><li><b>代名詞が指すものを確かめる</b>：挿入文の them・they・it・this が、空所の直前の何を指すかを必ず確認する。4 の them＝online meetings、5 の they＝30 members、2 の them＝messages、3 の it＝会議の状況、1 の this＝長引く会議。</li><li><b>相手の反応から逆算する</b>：Are you serious?（A の直後）、That sounds rough. How do you manage?（C の直後）、That must be frustrating.（D の直後）のように、次の話者の反応は直前の発言の内容を映している。</li><li><b>つなぎの語に注目する</b>：In fact（前の発言をさらに強める）、Now（説明を聞いた今）、also（追加）、Once … his（直前の team leader を受ける）。</li><li><b>時制をそろえる</b>：1・2 は過去形なので、過去の出来事を話している E（stopped / would have been）と H（sent / thought）に合う。</li><li><b>空所が余る問題</b>：8か所に5文なので、3か所（B・F・G）は何も入らない。前後が直接つながっている空所は「入らない」候補になる。</li></ul>
+</section>
+</body></html>
