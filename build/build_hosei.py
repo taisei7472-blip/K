@@ -3,12 +3,27 @@
 PDF 化: node build/render.js build/hosei.html hosei_2026_A_english_solution.pdf
 """
 import html
+import re
 import pathlib
 
 from build import annotate_togi
 from build_benjamin import EXTRA_CSS, fmt
 from hosei_qa import QA
 from hosei_text import PROBLEMS
+from hosei_iv_extra import EXTRA, TOGI_ADD, UNDERLINES
+
+for _q in QA["IV"]:
+    _q.update(EXTRA.get(_q["q"], {}))
+_p4 = PROBLEMS[3]
+_p4["underlines"] = UNDERLINES
+
+
+def _refkey(ref):
+    m = re.match(r"\[(\d+)\] 第(\d+)", ref)
+    return (int(m.group(1)), int(m.group(2)))
+
+
+_p4["togi"] = sorted(_p4["togi"] + TOGI_ADD, key=lambda t: _refkey(t[0]))
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "hosei.html"
@@ -40,20 +55,31 @@ def problem(p):
   <div class="lg-b"><p class="flow">{html.escape(s)}</p></div>
 </div>""" for l, r, s in p["summaries"])
 
+    sent = {}
+    if not dialog:
+        for label, ss in p["paras"]:
+            for i, (e, j) in enumerate(ss, 1):
+                sent[(int(label), i)] = (e, j)
     details = []
     for q in qa:
+        oja = q.get("opt_ja", {})
         opts = "".join(f"""
 <div class="opt {vclass(v)}">
   <div class="oh"><span class="onum">{html.escape(n)}</span><span class="ov">{html.escape(v)}</span><span class="ot">{html.escape(t)}</span></div>
+  {f'<div class="oja">訳：{fmt(oja[n])}</div>' if n in oja else ''}
   <div class="where"><span class="wl">本文</span>{fmt(w)}</div>
   <div class="oe">{fmt(e)}</div>
 </div>""" for n, t, v, w, e in q["opts"])
         details.append(f"""
 <div class="qa2">
   <div class="qh2"><span class="qn">{pid}-{html.escape(q['q'])}</span>正解 <b>{html.escape(q['ans'])}</b></div>
+  {f'<div class="stem"><div class="se">{html.escape(q["stem"])}</div><div class="sj">設問訳：{fmt(q["stem_ja"])}</div></div>' if q.get("stem") else ''}
   <div class="point"><span class="pl">着眼点</span>{fmt(q['point'])}</div>
+  {('<div class="steps"><span class="pl">解き方の手順</span><ol>' + ''.join(f'<li>{fmt(x)}</li>' for x in q['steps']) + '</ol></div>') if q.get('steps') else ''}
+  {('<div class="refs"><span class="pl">根拠となる本文（英文と訳）</span>' + ''.join(f'<div class="rf"><span class="rr">[{a}] 第{b}文</span><span class="re">{html.escape(sent[(a, b)][0])}</span><span class="rj">{sent[(a, b)][1]}</span></div>' for a, b in q['refs']) + '</div>') if q.get('refs') else ''}
   {opts}
   <div class="tip"><span class="pl">解法のコツ</span>{fmt(q['tip'])}</div>
+  {('<div class="vocab"><span class="pl">語句</span>' + '　／　'.join(html.escape(x) for x in q['vocab']) + '</div>') if q.get('vocab') else ''}
 </div>""")
 
     text = []
@@ -75,6 +101,14 @@ def problem(p):
   <ul class="notes">{''.join(f'<li>{html.escape(x)}</li>' for x in notes)}</ul>
 </div>""" for i, (ref, pat, ann, notes) in enumerate(p["togi"], 1))
 
+    ul_sec = ""
+    if p.get("underlines"):
+        rows_ul = "".join(f"<tr><td class='qn'>{html.escape(a)}</td><td><div class='ue'>{html.escape(b)}</div><div class='uj'>{html.escape(c)}</div><div class='un'>{html.escape(e)}</div></td><td class='qn'>{html.escape(d)}</td></tr>" for a, b, c, d, e in p["underlines"])
+        ul_sec = f"""
+<section class="sec page">
+  <h3>大問 {pid}　下線部の全和訳と語句（本文に出てくる順）</h3>
+  <table class="answers ul"><thead><tr><th>下線</th><th>英文／和訳／ポイント</th><th>場所</th></tr></thead><tbody>{rows_ul}</tbody></table>
+</section>"""
     return f"""
 <section class="sec page">
   <h2><span class="num">{pid}</span>{html.escape(p['title'])}</h2>
@@ -86,6 +120,7 @@ def problem(p):
   <h3>全体の要旨と流れ</h3>
   <p class="summary">{html.escape(p['whole'])}</p>
 </section>
+{ul_sec}
 <section class="sec page">
   <h3>大問 {pid}　設問解説（全選択肢）</h3>
   {''.join(details)}
@@ -131,6 +166,21 @@ def build():
 .be { font-family:"Liberation Serif","DejaVu Serif",serif; font-size:11pt; line-height:1.8; text-align:justify; }
 .bj { font-size:9.8pt; line-height:1.85; background:var(--soft); padding:1.5mm 2.5mm; margin-top:1mm; }
 .lg-h { width:36mm; }
+.oja { font-size:9.3pt; color:#333; margin:0.5mm 0 0.8mm 7mm; }
+.stem { border:1px solid #bbb; padding:1.5mm 2.5mm; margin:1.5mm 0; background:#fafafa; }
+.se { font-family:"Liberation Serif",serif; font-size:10.5pt; }
+.sj { font-size:9.5pt; margin-top:0.8mm; }
+.steps ol { margin:1mm 0 1mm 5mm; padding-left:4mm; font-size:9.6pt; line-height:1.7; }
+.steps, .refs, .vocab { margin:1.5mm 0; }
+.refs .rf { display:block; margin:0.8mm 0 1.2mm 2mm; padding-left:2mm; border-left:2px solid #c9a; }
+.rr { font-weight:bold; font-size:8.8pt; margin-right:2mm; }
+.re { font-family:"Liberation Serif",serif; font-size:10pt; display:block; }
+.rj { font-size:9.2pt; color:#444; display:block; }
+.vocab { font-size:9.3pt; }
+table.ul td { vertical-align:top; }
+.ue { font-family:"Liberation Serif",serif; font-size:10.5pt; font-weight:bold; }
+.uj { font-size:10pt; color:#b00; margin:0.5mm 0; }
+.un { font-size:9pt; color:#333; line-height:1.6; }
 """
     doc = f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><title>法政大 2026 英語 解答・解説</title>
